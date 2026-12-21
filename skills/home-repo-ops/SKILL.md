@@ -17,14 +17,14 @@ Use this skill whenever modifying files inside a submodule, bumping submodule po
 
 ## 2. Managing & Propagating Skills
 1. **Custom vs. vendor skills:**
-   - Keep custom, user-maintained skills in `agent-skills/skills/<skill-name>/SKILL.md`.
-   - Install third-party vendor skills directly from their upstream repositories (`npx skills add <vendor>/<repo> --skill <name> -y`) into consuming projects rather than copying them into `agent-skills`.
+   - Keep custom, user-maintained skills in `agents-skills/skills/<skill-name>/SKILL.md`.
+   - Install third-party vendor skills directly from their upstream repositories (`npx skills add <vendor>/<repo> --skill <name> -y`) into consuming projects rather than copying them into `agents-skills`.
 2. **Propagating updates:**
-   - Ensure changes in `agent-skills` are committed and pushed to `origin` before updating consumers.
+   - Ensure changes in `agents-skills` are committed and pushed to `origin` before updating consumers.
    - Run `npx skills check` in target directories (or across all `skills-lock.json` directories) to identify outdated hashes.
-   - Update consuming projects with `npx skills update <skill-name> -y`, then commit both `skills-lock.json` and `.agents/` inside each updated submodule before bumping pointers in `projects-home`.
+   - Update consuming projects with `npx skills update <skill-name> -y`, then commit `skills-lock.json` inside each updated submodule before bumping pointers in `projects-home`. `.agents/` and `.claude/` are gitignored local installs — restore them with `npx skills install`; never commit them.
 3. **Removing or renaming skills:**
-   - If a skill was deleted in `agent-skills`, run `npx skills remove <skill-name> -y` in each consuming repo and verify no stale entry remains in `skills-lock.json`.
+   - If a skill was deleted in `agents-skills`, run `npx skills remove <skill-name> -y` in each consuming repo and verify no stale entry remains in `skills-lock.json`.
 
 ## 3. Verification Checklist
 Before finishing any multi-repo task, verify from `projects-home`:
